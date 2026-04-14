@@ -86,7 +86,7 @@ let globalChat = ioServer.of("/chats"),
 globalChat.on("connection", (socket) => {
   socket.on("new-user-joined", (name) => {
     users[socket.id] = name;
-    socket.emit("info-message", "Welcome to FakeBook Chat");
+    socket.emit("info-message", "Welcome to FriendsBook Chat");
     socket.broadcast.emit("user-joined", name);
     globalChat.emit("updateOnlineUsers", Object.values(users));
   });

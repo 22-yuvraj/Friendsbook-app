@@ -30,7 +30,7 @@ route.post("/register", (req, res) => {
             res.redirect("/register")
         } else {
             passport.authenticate("local")(req, res, () => {
-                req.flash('success', 'Welcome ' + user.username + " to Fakebook")
+                req.flash('success', 'Welcome ' + user.username + " to Friendsbook")
                 res.redirect('/posts')
             })
         }
