@@ -4,8 +4,9 @@ let express = require("express"),
     passport = require('passport'),
     middleWare = require("../middleware")
 
-//DEFAULT ROUTE    
+//DEFAULT ROUTE
 route.get("/", (req, res) => {
+    if (req.isAuthenticated()) return res.redirect("/posts");
     res.redirect("/login")
 })
 
@@ -38,13 +39,22 @@ route.post("/register", (req, res) => {
 
 //LOGIN ROUTES
 route.get("/login", (req, res) => {
+    if (req.isAuthenticated()) return res.redirect("/posts");
     res.render("auth/login")
 })
-route.post("/login", passport.authenticate("local", {
-    successRedirect: "/posts",
-    failureRedirect: "/login"
-
-}), (req, res) => {})
+route.post("/login", (req, res, next) => {
+    passport.authenticate("local", (err, user, info) => {
+        if (err) return next(err);
+        if (!user) return res.redirect("/login");
+        req.logIn(user, (err) => {
+            if (err) return next(err);
+            req.session.save((err) => {
+                if (err) return next(err);
+                res.redirect("/posts");
+            });
+        });
+    })(req, res, next);
+})
 
 //LOGOUT ROUTES
 route.get("/logout", (req, res) => {

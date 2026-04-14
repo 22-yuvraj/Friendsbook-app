@@ -21,7 +21,7 @@ const express = require("express"),
   http = require("http").createServer(app);
 const dbUrl = process.env.DB_URL;
 const session = require("express-session");
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3002;
 const MongoDBstore = require("connect-mongo");
 //App Config
 mongoose.connect(dbUrl, {
